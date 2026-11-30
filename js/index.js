@@ -1,6 +1,7 @@
 // JavaScript del catálogo (index.html)
 import { obtenerSeries } from "./api.js";
 
+//creamos el array de series vacio y a ese le metemos el valor del fetch de la api, osea el array de objetos que trae
 let series = [];
 
 async function iniciar() {
@@ -13,13 +14,16 @@ async function iniciar() {
     }
 }
 
+//aqui creamos el padre vacio en html donde iran las peliculas y una funcion renderizar para que las pinte y la podamos usar tanto para el original
+//como para los arrays que salgan de filtrado o orden, esta e para pintar basicamente
 const padreSeries = document.querySelector('.padreSeries')
 
 function renderizar(array) {
     padreSeries.innerHTML = ""
-    array.forEach(({ image, name, genres, rating }) => {
+    array.forEach(({ image, name, genres, rating, id }) => {
         const serie = document.createElement('article')
         serie.classList.add('claseSerie', 'col')
+        serie.dataset.id = id
 
         const imagen = image?.medium ?? "https://placehold.co/210x295?text=Sin+imagen"
         const generos = genres.length > 0 ? genres.join(", ") : "Sin géneros"
@@ -29,7 +33,7 @@ function renderizar(array) {
             <div class="card h-100 shadow-sm">
                 <img src="${imagen}" alt="${name}" class="card-img-top">
                 <div class="card-body position-relative">
-                <i class ="boton-estrella bi bi-star position-absolute end-0 top-0"></i>
+                <i class = "bi bi-star position-absolute end-0"></i>
                     <h3 class="h5 mb-0">${name}</h3>
                     <p class="fg-3 small mb-0">${generos}</p>
                     <p class="mb-0"><span class="badge theme-warning">${nota}</span></p>
@@ -40,62 +44,122 @@ function renderizar(array) {
     });
 }
 
-const padreBotones = document.querySelector('.botones-generos')
+//una vez tenemos la funcion de renderizar ahora vamos con los 3 estados, que van a ser los 3 filtros: el orden, genero y nombre
+let orden = "Por defecto"
+let generoActivo = null
+let textoBusqueda = ""
 
-function filtrarGenero(contenidoAFiltrar) {
-    const arrayFiltrado = series.filter(({ genres }) => genres.includes(contenidoAFiltrar))
+//aqui creamos la funcion que va a aplicar todos los filtros
+function aplicarFiltros() {
+    let arrayFiltrado = [...series]
+    //1. filtrar por genero: usamos un filter para que segun el estado del genero, filtre por las series que lo contengan en su lista de generos
+    if (generoActivo) {
+        arrayFiltrado = arrayFiltrado.filter(({genres}) => genres.includes(generoActivo))
+    }
+
+    //2. filtrar por nombre: aqui segun lo que se escriba en la barra y se ponga en la variable ira 
+    // comparando letra por letra y cogera el que todas coincidan
+    if (textoBusqueda) {
+        arrayFiltrado = arrayFiltrado.filter(({name}) => (name.toLowerCase()).includes(textoBusqueda.toLocaleLowerCase()))
+    }
+
+    //3. ordenar: Aqui con 2 sorts, uno para ordenar de mayor a menor y otro al reves, si no son estos el orden es por defecto
+    if (orden === "Puntuacion: Mayor a Menor") {
+        arrayFiltrado = arrayFiltrado.sort((a,b) => b.rating.average - a.rating.average)
+    } else if (orden === "Puntuacion: Menor a Mayor") {
+        arrayFiltrado = arrayFiltrado.sort((a,b) => a.rating.average - b.rating.average)
+    }
+    //al final tenemos la funcion de renderizado, todos comparten el array final, el filtrado, asi podemos filtrar por varias cosas a la vez
     renderizar(arrayFiltrado)
 }
 
-padreBotones.addEventListener('click', (e) => {
-    const boton = e.target.closest('button')
+const padreGeneros = document.querySelector('.botones-generos')
+padreGeneros.addEventListener('click', (e) =>{
     e.stopPropagation()
-    filtrarGenero(boton.textContent)
+    const botonGenero = e.target.closest('button')
+    generoActivo = botonGenero.textContent
+    aplicarFiltros()
 })
 
-function filtrarPorNombre(nombreSerie) {
-    const arrayNombres = series.filter(({ name }) => (name.toLowerCase()).includes(nombreSerie.toLowerCase()))
-    renderizar(arrayNombres)
+const barraBusqueda = document.querySelector('.barra')
+barraBusqueda.addEventListener('input', (e) =>{
+    textoBusqueda = e.target.value
+    aplicarFiltros()
+})
+
+const botonOrden = document.querySelector('.boton-orden')
+const botonesOrden = document.querySelector('.botones-orden')
+botonOrden.addEventListener('click', (e) =>{
+    e.stopPropagation()
+    botonesOrden.classList.toggle('activo')
+})
+
+botonesOrden.addEventListener('click', (e) =>{
+    e.stopPropagation()
+    const botonPulsado = e.target.closest('button')
+    orden = botonPulsado.textContent
+    aplicarFiltros()
+})
+
+document.addEventListener('click', (e) =>{
+    e.stopPropagation()
+    botonesOrden.classList.remove('activo')
+})
+
+
+
+//ahora vamos a hacer lo de la ventana modal, lo que buscamos es que cuando le demos click a una pelicula se active una seccion oculta que con una funcion
+//de renderizar pinte los datos de la pelicula en una ventana y veamos mas detalles y podamos ponerla como favorito
+const ventanaModal = document.querySelector('.ventana-modal')
+
+function renderizarEnVentanaModal({name, image, rating, genres, network, summary}) {
+    ventanaModal.innerHTML = ``
+    const imagenVentana = image?.medium ?? "https://placehold.co/210x295?text=Sin+imagen"
+    const generosVentana = genres.length>0 ? genres.join(", ") : "Sin generos"
+    const notaVentana = rating.average ?? "No tiene nota"
+    const pais = network?.country?.name ?? "no sale el pais"
+    const descripcion = summary ?? "<p>Esta pelicula no tiene descripcion</p>"
+
+    const serieAPintar = document.createElement('div')
+    serieAPintar.classList.add('claseSerieVentana', 'position-relative')
+
+    serieAPintar.innerHTML = `
+        <i class = "bi bi-cross position-absolute top-0 end-0"></i>
+        <div class = "parte-izq d-flex flex-row">
+        <img src="${imagenVentana}"></img>
+        <h3>${name}</h3>
+        <p>Rating: ${notaVentana}</p>
+        </div>
+        <div class = "parte-der d-flex flex-row">
+        <div class = "d-flex">
+        <p>Pais: ${pais}</p>
+        <i class = "bi bi-star"></i>
+        </div>
+        <p>Generos: ${generosVentana}</p>
+        <p>${descripcion}</p>
+        </div>
+    `
+    ventanaModal.appendChild(serieAPintar)
 }
+//ponemos un escuchador en el padre que tiene a todas las series, que no se propague el evento para que al hacer click haga caso al click a la tarjeta
+//y no haga como que clico al document, que le quite la clase d-none que evita que se vea, declaramos como seleccionado el article al que le dimos
+//sacamos su id para compararlo con un find a todo el array, para ver si hay alguno que coincida y si es asi que se pinte lo de esa pelicula
 
-const barraBusqueda = document.querySelector('.barra');
-barraBusqueda.addEventListener('input', (e) => {
-    filtrarPorNombre(e.target.value)
+padreSeries.addEventListener('click', (e) =>{
+    e.stopPropagation()
+    ventanaModal.classList.remove('d-none')
+    const serieSeleccionada = e.target.closest('article')
+    ventanaModal.classList.add('abierta')
+    const idDeLaSeleccionada = serieSeleccionada.dataset.id;
+    console.log(idDeLaSeleccionada)
+    const serieSeleccionadaFinal = series.find(({id}) => id === Number(idDeLaSeleccionada))
+    renderizarEnVentanaModal(serieSeleccionadaFinal)
 })
-
-const botonOrden = document.querySelector('.boton-orden');
-const botonesMayorMenor = document.querySelector('.botones-orden')
-
-botonOrden.addEventListener('click', (e) => {
-    botonesMayorMenor.classList.toggle('activo')
+//esto para cerrarlo, que si se hace click fuera le quita la clase abierta y le pone el display none
+document.addEventListener('click', (e) =>{
+    e.stopPropagation()
+    ventanaModal.classList.remove('abierta')
+    ventanaModal.classList.add('d-none')
 })
-
-botonesMayorMenor.addEventListener('click', (e) => {
-    const botonOrdenSeleccionado = e.target.closest('button')
-    botonOrden.textContent = botonOrdenSeleccionado.textContent
-    botonOrdenSeleccionado.textContent = "Órden"
-
-    if (botonOrden.textContent === "Puntuacion: Mayor a Menor") {
-        const seriesDeMayorAMenor = [...series].sort((a, b) => b.rating.average - a.rating.average)
-        renderizar(seriesDeMayorAMenor)
-    } 
-    else if (botonOrden.textContent === "Puntuacion: Menor a Mayor") {
-        const seriesDeMenorAMayor = [...series].sort((a, b) => a.rating.average - b.rating.average)
-        renderizar(seriesDeMenorAMayor)
-        
-    }else if(botonOrden.textContent === "Órden"){
-        renderizar(series)
-    }
-})
-
-
-
-
-
-
-
-
-
-
 
 iniciar()
