@@ -17,7 +17,7 @@ const padreSeries = document.querySelector('.padreSeries')
 
 function renderizar(array) {
     padreSeries.innerHTML = ""
-    array.forEach(({image, name, genres, rating}) => {
+    array.forEach(({ image, name, genres, rating }) => {
         const serie = document.createElement('article')
         serie.classList.add('claseSerie', 'col')
 
@@ -39,5 +39,63 @@ function renderizar(array) {
         padreSeries.appendChild(serie)
     });
 }
+
+const padreBotones = document.querySelector('.botones-generos')
+
+function filtrarGenero(contenidoAFiltrar) {
+    const arrayFiltrado = series.filter(({ genres }) => genres.includes(contenidoAFiltrar))
+    renderizar(arrayFiltrado)
+}
+
+padreBotones.addEventListener('click', (e) => {
+    const boton = e.target.closest('button')
+    e.stopPropagation()
+    filtrarGenero(boton.textContent)
+})
+
+function filtrarPorNombre(nombreSerie) {
+    const arrayNombres = series.filter(({ name }) => (name.toLowerCase()).includes(nombreSerie.toLowerCase()))
+    renderizar(arrayNombres)
+}
+
+const barraBusqueda = document.querySelector('.barra');
+barraBusqueda.addEventListener('input', (e) => {
+    filtrarPorNombre(e.target.value)
+})
+
+const botonOrden = document.querySelector('.boton-orden');
+const botonesMayorMenor = document.querySelector('.botones-orden')
+
+botonOrden.addEventListener('click', (e) => {
+    botonesMayorMenor.classList.toggle('activo')
+})
+
+botonesMayorMenor.addEventListener('click', (e) => {
+    const botonOrdenSeleccionado = e.target.closest('button')
+    botonOrden.textContent = botonOrdenSeleccionado.textContent
+    botonOrdenSeleccionado.textContent = "Órden"
+
+    if (botonOrden.textContent === "Puntuacion: Mayor a Menor") {
+        const seriesDeMayorAMenor = [...series].sort((a, b) => b.rating.average - a.rating.average)
+        renderizar(seriesDeMayorAMenor)
+    } 
+    else if (botonOrden.textContent === "Puntuacion: Menor a Mayor") {
+        const seriesDeMenorAMayor = [...series].sort((a, b) => a.rating.average - b.rating.average)
+        renderizar(seriesDeMenorAMayor)
+        
+    }else if(botonOrden.textContent === "Órden"){
+        renderizar(series)
+    }
+})
+
+
+
+
+
+
+
+
+
+
 
 iniciar()
