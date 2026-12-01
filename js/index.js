@@ -167,6 +167,15 @@ document.addEventListener('click', (e) =>{
     ventanaModal.classList.add('d-none')
 })
 
+//evento keydown en el document para que si se pulsa la tecla escape se cierre el desplegable de orden y la ventana modal
+document.addEventListener('keydown', (e) =>{
+    if (e.key === 'Escape') {
+        botonesOrden.classList.remove('activo')
+        ventanaModal.classList.remove('abierta')
+        ventanaModal.classList.add('d-none')
+    }
+})
+
 const padreBotones = document.querySelector('.botones-generos')
 function renderizarBotones(array) {
     padreBotones.innerHTML = '';
