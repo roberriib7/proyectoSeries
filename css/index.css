@@ -15,7 +15,7 @@
     width: 50vw;
     max-height: 80vh;
     overflow-y: auto;             /* scroll dentro si el resumen es largo */
-    background: white;
+    background: rgb(0, 0, 0);
     z-index: 1000;
     padding: 1rem;
     border-radius: 12px;

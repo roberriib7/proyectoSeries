@@ -33,7 +33,7 @@ function renderizar(array) {
             <div class="card h-100 shadow-sm">
                 <img src="${imagen}" alt="${name}" class="card-img-top">
                 <div class="card-body position-relative">
-                <i class = "bi bi-star position-absolute end-0"></i>
+                <i class = "icono-estrella bi bi-star position-absolute end-0"></i>
                     <h3 class="h5 mb-0">${name}</h3>
                     <p class="fg-3 small mb-0">${generos}</p>
                     <p class="mb-0"><span class="badge theme-warning">${nota}</span></p>
@@ -48,22 +48,23 @@ function renderizar(array) {
 let orden = "Por defecto"
 let generoActivo = null
 let textoBusqueda = ""
+let favorito = false
 
 //aqui creamos la funcion que va a aplicar todos los filtros
 function aplicarFiltros() {
     let arrayFiltrado = [...series]
-    //1. filtrar por genero: usamos un filter para que segun el estado del genero, filtre por las series que lo contengan en su lista de generos
+    //filtrar por genero: usamos un filter para que segun el estado del genero, filtre por las series que lo contengan en su lista de generos
     if (generoActivo) {
         arrayFiltrado = arrayFiltrado.filter(({genres}) => genres.includes(generoActivo))
     }
 
-    //2. filtrar por nombre: aqui segun lo que se escriba en la barra y se ponga en la variable ira 
+    //filtrar por nombre: aqui segun lo que se escriba en la barra y se ponga en la variable ira 
     // comparando letra por letra y cogera el que todas coincidan
     if (textoBusqueda) {
         arrayFiltrado = arrayFiltrado.filter(({name}) => (name.toLowerCase()).includes(textoBusqueda.toLocaleLowerCase()))
     }
 
-    //3. ordenar: Aqui con 2 sorts, uno para ordenar de mayor a menor y otro al reves, si no son estos el orden es por defecto
+    //ordenar: Aqui con 2 sorts, uno para ordenar de mayor a menor y otro al reves, si no son estos el orden es por defecto
     if (orden === "Puntuacion: Mayor a Menor") {
         arrayFiltrado = arrayFiltrado.sort((a,b) => b.rating.average - a.rating.average)
     } else if (orden === "Puntuacion: Menor a Mayor") {
@@ -73,6 +74,7 @@ function aplicarFiltros() {
     renderizar(arrayFiltrado)
 }
 
+//listener al padre de los botones de generos que registre el click en un boton y segun ese boton, le ponga su contenido al estado y filtre por eso
 const padreGeneros = document.querySelector('.botones-generos')
 padreGeneros.addEventListener('click', (e) =>{
     e.stopPropagation()
@@ -81,12 +83,14 @@ padreGeneros.addEventListener('click', (e) =>{
     aplicarFiltros()
 })
 
+//lo mismo para la barra de busqueda y que filtre por nombre
 const barraBusqueda = document.querySelector('.barra')
 barraBusqueda.addEventListener('input', (e) =>{
     textoBusqueda = e.target.value
     aplicarFiltros()
 })
 
+//esto los eventos de botones que filtren por el orden
 const botonOrden = document.querySelector('.boton-orden')
 const botonesOrden = document.querySelector('.botones-orden')
 botonOrden.addEventListener('click', (e) =>{
@@ -133,7 +137,7 @@ function renderizarEnVentanaModal({name, image, rating, genres, network, summary
         <div class = "parte-der d-flex flex-row">
         <div class = "d-flex">
         <p>Pais: ${pais}</p>
-        <i class = "bi bi-star"></i>
+        <i class = "estrella-ventana bi bi-star"></i>
         </div>
         <p>Generos: ${generosVentana}</p>
         <p>${descripcion}</p>
@@ -161,5 +165,7 @@ document.addEventListener('click', (e) =>{
     ventanaModal.classList.remove('abierta')
     ventanaModal.classList.add('d-none')
 })
+
+
 
 iniciar()
