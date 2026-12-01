@@ -31,13 +31,13 @@ function renderizar(array) {
         const nota = rating.average ?? "Sin nota"
 
         serie.innerHTML = `
-            <div class="card h-100 shadow-sm">
-                <img src="${imagen}" alt="${name}" class="card-img-top">
-                <div class="card-body position-relative">
-                <i class = "icono-estrella bi bi-star position-absolute end-0"></i>
-                    <h3 class="h5 mb-0">${name}</h3>
-                    <p class="fg-3 small mb-0">${generos}</p>
-                    <p class="mb-0"><span class="badge theme-warning">${nota}</span></p>
+            <div class="tarjeta card h-100 border-0 overflow-hidden hover-lift">
+                <img src="${imagen}" alt="${name}" class="card-img-top w-100 object-fit-cover">
+                <i class="icono-estrella bi bi-star position-absolute top-0 end-0 m-3 p-3 rounded-circle fg-warning fs-lg" role="button" aria-label="Añadir a favoritos"></i>
+                <div class="card-body gap-2">
+                    <p class="d-flex align-items-center gap-2 fw-semibold m-0"><i class="bi bi-star-fill fg-warning"></i>${nota}</p>
+                    <h3 class="titulo-tarjeta fs-md text-truncate m-0">${name}</h3>
+                    <p class="fg-3 fs-sm text-truncate m-0">${generos}</p>
                 </div>
             </div>
         `
@@ -126,22 +126,22 @@ function renderizarEnVentanaModal({name, image, rating, genres, network, summary
     const descripcion = summary ?? "<p>Esta pelicula no tiene descripcion</p>"
 
     const serieAPintar = document.createElement('div')
-    serieAPintar.classList.add('claseSerieVentana', 'position-relative')
+    serieAPintar.classList.add('claseSerieVentana', 'position-relative', 'd-flex', 'flex-column', 'md:flex-row', 'gap-7')
 
     serieAPintar.innerHTML = `
-        <i class = "bi bi-cross position-absolute top-0 end-0"></i>
-        <div class = "parte-izq d-flex flex-row">
-        <img src="${imagenVentana}"></img>
-        <h3>${name}</h3>
-        <p>Rating: ${notaVentana}</p>
+        <i class="cerrar-ventana bi bi-x-lg position-absolute top-0 end-0 fs-xl" role="button" aria-label="Cerrar"></i>
+        <div class="parte-izq d-flex flex-column gap-3 flex-shrink-0">
+            <img class="poster-ventana rounded object-fit-cover" src="${imagenVentana}" alt="${name}">
         </div>
-        <div class = "parte-der d-flex flex-row">
-        <div class = "d-flex">
-        <p>Pais: ${pais}</p>
-        <i class = "estrella-ventana bi bi-star"></i>
-        </div>
-        <p>Generos: ${generosVentana}</p>
-        <p>${descripcion}</p>
+        <div class="parte-der d-flex flex-column gap-4 min-w-0">
+            <h3 class="fs-4xl m-0 pe-9">${name}</h3>
+            <div class="d-flex align-items-center gap-5">
+                <p class="d-flex align-items-center gap-2 fs-lg fw-bold m-0"><i class="bi bi-star-fill fg-warning"></i>${notaVentana}</p>
+                <i class="estrella-ventana bi bi-star fg-warning fs-xl" role="button" aria-label="Añadir a favoritos"></i>
+            </div>
+            <p class="fg-3 m-0"><i class="bi bi-globe"></i> ${pais}</p>
+            <p class="m-0"><span class="fw-semibold">Géneros:</span> <span class="fg-3">${generosVentana}</span></p>
+            <div class="resumen-ventana border-top pt-4">${descripcion}</div>
         </div>
     `
     ventanaModal.appendChild(serieAPintar)
@@ -183,13 +183,13 @@ function renderizarBotones(array) {
 
     generosSinRepetir.forEach(genero => {
         const botonGenero = document.createElement('button')
-        botonGenero.classList.add('btn', 'clase-boton-genero')
+        botonGenero.classList.add('btn-outline', 'theme-warning', 'btn-sm', 'rounded-pill', 'px-5', 'clase-boton-genero')
         botonGenero.innerHTML = `${genero}`
         padreBotones.appendChild(botonGenero)
     });
 }
 
 
-
+// el menu de movil del header esta en js/menu.js (lo usan las dos paginas)
 
 iniciar()

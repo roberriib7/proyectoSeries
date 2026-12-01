@@ -1,22 +1,112 @@
-/* Estilos propios del catálogo (index.html) */
-.activo{
+
+.activo {
     display: flex;
 }
 
-.abierta{
+.abierta {
     display: flex;
 }
+
+
+.clase-boton-genero {
+    flex-shrink: 0;
+}
+
+.botones-generos {
+    scrollbar-width: none;
+}
+
+
+.barra {
+    background-color: var(--gris);
+    color: var(--blanco);
+    outline: none;
+}
+
+.barra::placeholder {
+    color: var(--texto-gris);
+}
+
+.barra:focus {
+    border-color: var(--amarillo);
+}
+
+.icono-barra {
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+
+.botones-orden {
+    background-color: var(--gris);
+    min-width: 15rem;
+}
+
+.opcion-orden {
+    background-color: transparent;
+    white-space: nowrap;
+}
+
+.opcion-orden:hover {
+    background-color: var(--gris-hover);
+    color: var(--amarillo);
+}
+
 
 .ventana-modal {
-    position: fixed;              /* fijo en la pantalla, aunque hagas scroll */
+    position: fixed;              
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);   /* centrado de verdad */
-    width: 50vw;
-    max-height: 80vh;
-    overflow-y: auto;             /* scroll dentro si el resumen es largo */
-    background: rgb(0, 0, 0);
-    z-index: 1000;
-    padding: 1rem;
-    border-radius: 12px;
+    transform: translate(-50%, -50%);   
+    width: 92vw;
+    max-height: 85vh;
+    overflow-y: auto;            
+    background: var(--gris-oscuro);
+    z-index: 1040;
+    padding: var(--espacio-lg);
+    border-radius: var(--radio-lg);
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.75);
+}
+
+@media (min-width: 768px) {
+    .ventana-modal {
+        width: 80vw;
+        padding: var(--espacio-xl);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ventana-modal {
+        width: 60vw;
+        max-width: 900px;
+    }
+}
+
+.claseSerieVentana {
+    width: 100%;
+}
+
+.poster-ventana {
+    width: 100%;
+    max-width: 210px;
+    aspect-ratio: 210 / 295;
+}
+
+@media (max-width: 767px) {
+    .poster-ventana {
+        align-self: center;
+    }
+}
+
+.cerrar-ventana {
+    cursor: pointer;
+}
+
+.cerrar-ventana:hover {
+    color: var(--amarillo);
+}
+
+.resumen-ventana p {
+    margin-bottom: var(--espacio-sm);
+    color: var(--texto-gris);
 }

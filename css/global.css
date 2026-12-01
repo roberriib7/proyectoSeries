@@ -1,6 +1,150 @@
-/* Estilos comunes a todas las páginas (barra de navegación, tipografía...) */
 
-/* Paleta de colores de toda la aplicación: se cambia solo desde aquí */
 :root {
+    /* Colores */
+    --negro: #000000;
+    --gris-oscuro: #121212;   
+    --gris: #1f1f1f;          
+    --gris-hover: #2c2c2c;
+    --borde: #333333;
+    --amarillo: #f5c518;
+    --amarillo-hover: #e2b616;
+    --blanco: #ffffff;
+    --texto-gris: #b3b3b3;
+    --verde: #3ddc84;
+    --rojo: #ff5a5f;
 
+    /* Fuentes */
+    --fuente-titulos: "Bebas Neue", Impact, sans-serif;
+    --fuente-texto: "Inter", system-ui, sans-serif;
+
+    /* Tamaños de letra */
+    --texto-xs: 12px;
+    --texto-sm: 14px;
+    --texto: 16px;
+    --texto-lg: 18px;
+    --titulo-sm: 28px;
+    --titulo-md: 36px;
+    --titulo-lg: 48px;
+    --titulo-xl: 64px;
+
+    /* Espaciado: padding, gap y márgenes */
+    --espacio-xs: 4px;
+    --espacio-sm: 8px;
+    --espacio-md: 16px;
+    --espacio-lg: 24px;
+    --espacio-xl: 32px;
+    --espacio-2xl: 48px;
+    --espacio-3xl: 64px;
+
+    /* Bordes redondeados */
+    --radio-sm: 4px;
+    --radio: 8px;
+    --radio-lg: 12px;
+
+    /* Margen a los lados de la página */
+    --margen: 16px;
+
+    color-scheme: dark;
+
+    --bs-warning-bg: var(--amarillo);
+    --bs-warning-fg: var(--amarillo);
+    --bs-warning-contrast: var(--negro);
+    --bs-bg-body: var(--negro);
+    --bs-border-color: var(--borde);
+    --bs-fg-3: var(--texto-gris);
+}
+
+@media (min-width: 768px) {
+    :root { --margen: 32px; }
+}
+
+@media (min-width: 1200px) {
+    :root { --margen: 48px; }
+}
+
+body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: var(--fuente-texto);
+    font-size: var(--texto);
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+
+header {
+    background-color: var(--gris-oscuro);
+}
+
+.logo {
+    font-family: var(--fuente-titulos);
+    letter-spacing: 0.04em;
+}
+
+.boton-header {
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.boton-header:hover,
+.boton-header:focus-visible {
+    border-bottom-color: var(--amarillo-hover);
+    background-color: transparent;
+    color: var(--blanco);
+}
+
+/* menu desplegable de movil */
+.menuBoton {
+    background-color: var(--gris);
+    min-width: 12rem;
+}
+
+/* solo se abre en movil: si se agranda la pantalla con el menu abierto, desaparece */
+@media (max-width: 767px) {
+    .menuBoton.activo {
+        display: flex;
+    }
+}
+
+
+.titulo-seccion {
+    line-height: 1;
+}
+
+
+.tarjeta {
+    background-color: var(--gris);
+    cursor: pointer;
+}
+
+.tarjeta:hover {
+    background-color: var(--gris-hover);
+}
+
+.tarjeta img {
+    aspect-ratio: 210 / 295;
+}
+
+.titulo-tarjeta {
+    font-family: var(--fuente-texto);
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.icono-estrella {
+    background-color: rgb(0 0 0 / 0.6);
+    line-height: 1;
+}
+
+.icono-estrella:hover {
+    background-color: var(--negro);
+}
+
+
+footer {
+    background-color: var(--gris-oscuro);
 }

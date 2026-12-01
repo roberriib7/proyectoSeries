@@ -5,41 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SeriesApp · Favoritos</title>
 
-  <!-- Bootstrap 5.3.9 (CSS) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-
-  <!-- Estilos propios: primero los globales, luego los de esta página -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/favoritos.css">
 </head>
 <body>
 
-  <header class="d-flex justify-content-between">
-    <p>Logo</p>
-    <nav class="d-flex">
-      <ul class="d-flex">
-        <li><a href="index.html">Catalogo</a></li>
-        <li><a href="">Favoritos</a></li>
-      </ul>
-      <div class="d-flex">
-        <div>
-          <i class="bi bi-search"></i>
-        </div>
-          <i class="bi bi-list"></i>
-      </div>
-    </nav>
+  <header class="sticky-top border-bottom">
+    <div class="container d-flex justify-content-between align-items-center py-3">
+      <a class="logo bg-warning fg-black fs-2xl px-3 rounded text-decoration-none" href="index.html">SeriesApp</a>
+
+      <nav class="position-relative d-flex align-items-center gap-2">
+
+        <ul class="nav d-none md:d-flex gap-2 m-0">
+          <li><a class="nav-link boton-header fg-white fw-semibold rounded-0" href="index.html">Catálogo</a></li>
+          <li><a class="nav-link boton-header fg-white fw-semibold rounded-0" href="favoritos.html">Favoritos</a></li>
+        </ul>
+
+        <button class="boton-menu nav-link fg-white d-flex md:d-none" aria-label="Abrir menú">
+          <i class="bi bi-list fs-2xl"></i>
+        </button>
+        <ul class="menuBoton nav d-none flex-column position-absolute top-100 end-0 z-menu mt-2 m-0 border rounded shadow-lg overflow-hidden">
+          <li><a class="nav-link boton-header fg-white fw-semibold rounded-0" href="index.html">Catálogo</a></li>
+          <li><a class="nav-link boton-header fg-white fw-semibold rounded-0" href="favoritos.html">Favoritos</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>Tus peliculas favoritas</h2>
-    <div class="array-favoritos d-grid row row-cols-2 md:row-cols-3 lg:row-cols-5 g-4">
+  <main class="container py-9 md:py-12">
+    <h2 class="titulo-seccion fs-5xl text-center m-0">Tus series <span class="fg-warning">favoritas</span></h2>
+    <div class="border-bottom border-5 border-warning w-5 mx-auto mt-4 mb-9"></div>
+
+    <div class="array-favoritos row row-cols-2 md:row-cols-3 lg:row-cols-4 xl:row-cols-5 g-4 md:g-6">
 
     </div>
-  </section>
+  </main>
 
-  
+  <footer class="border-top py-9 mt-12"></footer>
+
+
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
   <script src="js/favoritos.js"></script>
+  <script src="js/menu.js"></script>
   <script type="module" src="js/index.js"></script>
 </body>
 </html>
