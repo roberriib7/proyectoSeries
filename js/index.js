@@ -9,6 +9,7 @@ async function iniciar() {
         series = await obtenerSeries()
         console.log(series[0])
         renderizar(series);
+        renderizarBotones(series)
     } catch (error) {
         console.error(error)
     }
@@ -165,6 +166,29 @@ document.addEventListener('click', (e) =>{
     ventanaModal.classList.remove('abierta')
     ventanaModal.classList.add('d-none')
 })
+
+const padreBotones = document.querySelector('.botones-generos')
+function renderizarBotones(array) {
+    padreBotones.innerHTML = '';
+
+    const generosSinRepetir = []
+
+    array.forEach(({genres}) => {
+        genres.forEach(genero => {
+            if (!generosSinRepetir.includes(genero)) {
+                generosSinRepetir.push(genero)
+            }
+        });
+    });
+
+    generosSinRepetir.forEach(genero => {
+        const botonGenero = document.createElement('button')
+        botonGenero.classList.add('btn', 'clase-boton-genero')
+        botonGenero.innerHTML = `${genero}`
+        padreBotones.appendChild(botonGenero)
+    });
+}
+
 
 
 
