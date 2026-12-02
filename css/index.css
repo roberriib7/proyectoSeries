@@ -60,7 +60,9 @@
     transform: translate(-50%, -50%);   
     width: 92vw;
     max-height: 85vh;
-    overflow-y: auto;            
+    flex-direction: column;
+    overflow: hidden;
+    isolation: isolate;
     background: var(--gris-oscuro);
     z-index: 1040;
     padding: var(--espacio-lg);
@@ -84,6 +86,27 @@
 
 .claseSerieVentana {
     width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+/* portada de fondo en la mitad derecha, degradada y con poca opacidad */
+.ventana-modal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    background-image: var(--portada);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 70%);
+    mask-image: linear-gradient(to right, transparent, black 70%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .poster-ventana {

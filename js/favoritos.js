@@ -11,7 +11,9 @@ function guardarFavoritos() {
 
 const padreSeries = document.querySelector('.padreSeries')
 
-padreSeries.addEventListener('click', (e) =>{
+//como padre series esta vacio al principio, primero tenemos que comprobar que hay elementos, una vez los hay podemos hacer el evento
+if (padreSeries) {
+    padreSeries.addEventListener('click', (e) =>{
     //sacamos la estrella a la que hemos clicado
     const estrella = e.target.closest('.icono-estrella')
     if (!estrella) {
@@ -34,6 +36,9 @@ padreSeries.addEventListener('click', (e) =>{
     estrella.classList.toggle('bi-star-fill')
 }, true)
 //el true es para que actue en captura en vez de burbuja, osea que no se abra la ventana de detalle al darle a la estrella
+}
+
+
 
 //esta parte ya es solo la de pintar los favoritos, funcion renderizar o si no hay nda que avise
 const arrayFavoritos = document.querySelector('.array-favoritos')

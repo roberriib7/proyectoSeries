@@ -124,6 +124,9 @@ function renderizarEnVentanaModal({name, image, rating, genres, network, summary
     const notaVentana = rating.average ?? "No tiene nota"
     const pais = network?.country?.name ?? "no sale el pais"
     const descripcion = summary ?? "<p>Esta pelicula no tiene descripcion</p>"
+    //guardamos la portada en una variable CSS para usarla de fondo en la mitad derecha
+    const portadaFondo = image?.original ?? image?.medium
+    ventanaModal.style.setProperty('--portada', portadaFondo ? `url("${portadaFondo}")` : 'none')
 
     const serieAPintar = document.createElement('div')
     serieAPintar.classList.add('claseSerieVentana', 'position-relative', 'd-flex', 'flex-column', 'md:flex-row', 'gap-7')

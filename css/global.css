@@ -80,9 +80,10 @@ header {
     background-color: var(--gris-oscuro);
 }
 
-.logo {
-    font-family: var(--fuente-titulos);
-    letter-spacing: 0.04em;
+.logo img {
+    display: block;
+    height: 36px;
+    width: auto;
 }
 
 .boton-header {
