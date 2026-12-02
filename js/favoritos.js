@@ -9,6 +9,18 @@ function guardarFavoritos() {
     localStorage.setItem('favoritos', JSON.stringify(favoritos))
 }
 
+//añade o quita una serie de favoritos y devuelve si ha quedado como favorita o no
+//la usan la estrella de la tarjeta y la estrella de la ventana modal
+function alternarFavorito(id) {
+    if (favoritos.includes(id)) {
+        favoritos = favoritos.filter((idFavorito) => idFavorito !== id)
+    } else {
+        favoritos.push(id)
+    }
+    guardarFavoritos()
+    return favoritos.includes(id)
+}
+
 const padreSeries = document.querySelector('.padreSeries')
 
 //como padre series esta vacio al principio, primero tenemos que comprobar que hay elementos, una vez los hay podemos hacer el evento
@@ -23,17 +35,10 @@ if (padreSeries) {
     e.stopPropagation()
     //sacamos el id de la tarjeta que contiene a esa estrella con un closest article
     const id = Number(estrella.closest('article').dataset.id)
-    //ahora si el array de favoritos ya contiene la pelicula, creamos el array sin esta pelicula, sino pues metemos su id
-    if (favoritos.includes(id)) {
-        favoritos = favoritos.filter((idFavorito) => idFavorito !== id)
-    }else{
-        favoritos.push(id)
-    }
-    //llamamos a la fncion que creamos antes para guardarlos con la nueva pelicula
-    guardarFavoritos()
-    //aqui ya solo le cambiamos el estilo a la estrella, o le ponemos o quitamos el color
-    estrella.classList.toggle('bi-star')
-    estrella.classList.toggle('bi-star-fill')
+    //añadimos o quitamos la serie y segun el resultado ponemos la estrella llena o vacia
+    const esFavorito = alternarFavorito(id)
+    estrella.classList.toggle('bi-star-fill', esFavorito)
+    estrella.classList.toggle('bi-star', !esFavorito)
 }, true)
 //el true es para que actue en captura en vez de burbuja, osea que no se abra la ventana de detalle al darle a la estrella
 }
@@ -78,6 +83,23 @@ function renderizarFavoritos(array) {
     })
 }
 
+// estadisticas de la lista: numero de series y puntuacion media
+// ojo: el array favoritos solo tiene ids, por eso las calculamos con el array de series completas que nos da la api
+const numeroPeliculas = document.querySelector('.numero-peliculas')
+const puntuacionMedia = document.querySelector('.puntuacion-media')
+
+function pintarEstadisticas(array) {
+    //aqui contamos el numero de series
+    numeroPeliculas.textContent = array.length
+
+    //para sacar el array de peliculas con nota en favoritos sacamos las notas y luego las notas que no sean null
+    const puntuacionPeliculas = array.map(({rating}) => rating.average).filter(({rating}) => rating !== null)
+
+    //con el reduce sumamos todas las valoraciones y luego lo dividimos entre el numero de peliculas para la media
+    const suma = puntuacionPeliculas.reduce((acc, nota) => acc + nota, 0)
+        puntuacionMedia.textContent = (suma / puntuacionPeliculas.length).toFixed(1) //tofixed para redondear
+}
+
 // funcion practicamente igual a la que tenemos en api.js, un try catch para capturar los errores de conexion a la api
 // si todo va bien primero armamos la respuesta con fecth y la url, a esa respuesta la hacemos .json para trabajar como
 //array de objetos con ella, asi tenemos el array series, ahora creamos un array nuevo filtrando por las favoritas y simplemente
@@ -89,6 +111,7 @@ async function iniciarFavoritos() {
 
         const seriesFavoritas = series.filter(({ id }) => favoritos.includes(id))
         renderizarFavoritos(seriesFavoritas)
+        pintarEstadisticas(seriesFavoritas)
     } catch (error) {
         console.error(error)
     }

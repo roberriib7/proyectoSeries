@@ -1,5 +1,17 @@
 # SeriesApp
 
+## Interfaz y estilos
+
+Para los estilos he visto varias paginas de peliculas y series y he llegado a la conclusion que el minimalismo es lo mas comun en ellas, sobre todo en el catalogo, no es mas que las peliculas organizadas de una forma limpia y sencilla.
+
+Para la paleta de colores he elegido el amarillo y el negro como principales basandome un poco en la pagina de imdb, que es blanca y amarilla, pero dandole mi toque con el negro, ademas el negro y amarillo combinan bien, combinan con las estrellas para marcar como favorito, por lo que asi le da un poco de protagonismo tambien a estas.
+
+En cuanto a mas decisiones de diseño tenemos que apenas tenemos bordes, aplicamos border-radius a todo: tarjetas, botones de genero, barra de busqueda, la ventana modal, pienso que le da un toque moderno, aunque puede parecer excesivo. La mayoria de las cosas estan hechas con bootstrap, la pagina general mantiene unos margenes comunes a los lados. La fuente es una fuente que tambien es como curva, para que genere contraste con la falta de bordes.
+
+En cuanto a la ventana me parecio buena idea meterle en la mitad derecha la imagen de la pelicula con opacidad baja y degradada para darle un toque profesional a esta, si no la ventana se quedaba bastante vacia, esto lo hice con ayuda de ia pero indicandole lo que queria exactamente e indicando los estilos de bootstrap que podia ocupar, otros logicamente no los sabia.
+
+El logo es generado de canva, simple pero que le especifique que fuera tambien con una fuente curva, con toques amarillos y negros y texto blanco.
+
 ## Métodos de array utilizados
 
 | Método | Explicación |
@@ -10,6 +22,8 @@
 | `find` | Uso find para la ventana modal que pinte en la ventana los datos de la serie que clico, o sea la que su array es el mismo, uso un find para encontrar el elemento exacto por id en este caso, ya que es el más fiable. |
 | `push` | Usamos push, metodo mutable para añadir elementos al array de favoritos de una forma simple. |
 | `includes` | Usamos el metodo includes en varias partes sobre todo a la hora de hacer comprobaciones, si un elemento incluye un id por ejemplo, pues lo eliminamos de un array, en mi caso lo uso para requerimientos. |
+| `reduce` | Usamos reduce para calcular la suma de las notas medias de las peliculas marcadas como favoritas y luego eso lo dividimos por el numero de peliculas para sacar la media. |
+| `map` | Usamos map a la hora de sacar las notas, lo usamos para que del array de favoritos nos devuelva solo un array con las notas de cada pelicula. |
 
 ## Eventos utilizados
 

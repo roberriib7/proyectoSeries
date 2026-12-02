@@ -2,3 +2,22 @@
 .tarjetaFavorito .tarjeta {
     cursor: default;
 }
+
+/* tarjetas del resumen (numero de series y puntuacion media) */
+.tarjeta-estadistica {
+    background-color: var(--gris);
+    border-left: 4px solid var(--amarillo) !important;
+}
+
+.icono-estadistica {
+    width: 56px;
+    height: 56px;
+    background-color: rgb(245 197 24 / 0.12);
+}
+
+.valor-estadistica {
+    font-family: var(--fuente-titulos);
+    font-size: var(--titulo-lg);
+    line-height: 1;
+    letter-spacing: 0.02em;
+}

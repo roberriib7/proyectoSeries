@@ -44,6 +44,37 @@
     <div class="array-favoritos row row-cols-2 md:row-cols-3 lg:row-cols-4 xl:row-cols-5 g-4 md:g-6">
 
     </div>
+
+    <section class="estadisticas border-top pt-9 mt-12" aria-label="Resumen de tu lista">
+      <h2 class="titulo-seccion fs-3xl text-center m-0">Resumen de tu <span class="fg-warning">lista</span></h2>
+      <div class="border-bottom border-5 border-warning w-5 mx-auto mt-4 mb-9"></div>
+
+      <div class="row row-cols-1 md:row-cols-2 g-4 md:g-6">
+        <div class="col">
+          <div class="tarjeta-estadistica card h-100 border-0 d-flex flex-row align-items-center gap-5 p-6">
+            <span class="icono-estadistica d-flex align-items-center justify-content-center rounded-circle fg-warning fs-2xl flex-shrink-0">
+              <i class="bi bi-collection-play"></i>
+            </span>
+            <div class="d-flex flex-column gap-1">
+              <p class="fg-3 fs-sm fw-semibold text-uppercase m-0">Series en tu lista</p>
+              <p class="valor-estadistica numero-peliculas m-0">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="tarjeta-estadistica card h-100 border-0 d-flex flex-row align-items-center gap-5 p-6">
+            <span class="icono-estadistica d-flex align-items-center justify-content-center rounded-circle fg-warning fs-2xl flex-shrink-0">
+              <i class="bi bi-star-fill"></i>
+            </span>
+            <div class="d-flex flex-column gap-1">
+              <p class="fg-3 fs-sm fw-semibold text-uppercase m-0">Puntuación media</p>
+              <p class="valor-estadistica m-0"><span class="puntuacion-media">—</span><span class="fg-3 fs-lg"> / 10</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="border-top py-9 mt-12"></footer>

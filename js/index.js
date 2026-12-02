@@ -29,11 +29,12 @@ function renderizar(array) {
         const imagen = image?.medium ?? "https://placehold.co/210x295?text=Sin+imagen"
         const generos = genres.length > 0 ? genres.join(", ") : "Sin géneros"
         const nota = rating.average ?? "Sin nota"
+        const claseEstrella = favoritos.includes(id) ? 'bi-star-fill' : 'bi-star'
 
         serie.innerHTML = `
             <div class="tarjeta card h-100 border-0 overflow-hidden hover-lift">
                 <img src="${imagen}" alt="${name}" class="card-img-top w-100 object-fit-cover">
-                <i class="icono-estrella bi bi-star position-absolute top-0 end-0 m-3 p-3 rounded-circle fg-warning fs-lg" role="button" aria-label="Añadir a favoritos"></i>
+                <i class="icono-estrella bi ${claseEstrella} position-absolute top-0 end-0 m-3 p-3 rounded-circle fg-warning fs-lg" role="button" aria-label="Añadir a favoritos"></i>
                 <div class="card-body gap-2">
                     <p class="d-flex align-items-center gap-2 fw-semibold m-0"><i class="bi bi-star-fill fg-warning"></i>${nota}</p>
                     <h3 class="titulo-tarjeta fs-md text-truncate m-0">${name}</h3>
@@ -117,13 +118,23 @@ document.addEventListener('click', (e) =>{
 //de renderizar pinte los datos de la pelicula en una ventana y veamos mas detalles y podamos ponerla como favorito
 const ventanaModal = document.querySelector('.ventana-modal')
 
-function renderizarEnVentanaModal({name, image, rating, genres, network, summary}) {
+//cierra la ventana modal, la usan la X, el clic fuera y la tecla escape
+function cerrarVentana() {
+    ventanaModal.classList.remove('abierta')
+    ventanaModal.classList.add('d-none')
+}
+
+function renderizarEnVentanaModal({id, name, image, rating, genres, network, summary}) {
     ventanaModal.innerHTML = ``
+    
     const imagenVentana = image?.medium ?? "https://placehold.co/210x295?text=Sin+imagen"
     const generosVentana = genres.length>0 ? genres.join(", ") : "Sin generos"
     const notaVentana = rating.average ?? "No tiene nota"
     const pais = network?.country?.name ?? "no sale el pais"
     const descripcion = summary ?? "<p>Esta pelicula no tiene descripcion</p>"
+    //guardamos el id en la ventana para saber que serie marcar al clicar su estrella
+    ventanaModal.dataset.id = id
+    const claseEstrella = favoritos.includes(id) ? 'bi-star-fill' : 'bi-star'
     //guardamos la portada en una variable CSS para usarla de fondo en la mitad derecha
     const portadaFondo = image?.original ?? image?.medium
     ventanaModal.style.setProperty('--portada', portadaFondo ? `url("${portadaFondo}")` : 'none')
@@ -140,7 +151,7 @@ function renderizarEnVentanaModal({name, image, rating, genres, network, summary
             <h3 class="fs-4xl m-0 pe-9">${name}</h3>
             <div class="d-flex align-items-center gap-5">
                 <p class="d-flex align-items-center gap-2 fs-lg fw-bold m-0"><i class="bi bi-star-fill fg-warning"></i>${notaVentana}</p>
-                <i class="estrella-ventana bi bi-star fg-warning fs-xl" role="button" aria-label="Añadir a favoritos"></i>
+                <i class="estrella-ventana bi ${claseEstrella} fg-warning fs-xl" role="button" aria-label="Añadir a favoritos"></i>
             </div>
             <p class="fg-3 m-0"><i class="bi bi-globe"></i> ${pais}</p>
             <p class="m-0"><span class="fw-semibold">Géneros:</span> <span class="fg-3">${generosVentana}</span></p>
@@ -155,27 +166,56 @@ function renderizarEnVentanaModal({name, image, rating, genres, network, summary
 
 padreSeries.addEventListener('click', (e) =>{
     e.stopPropagation()
-    ventanaModal.classList.remove('d-none')
     const serieSeleccionada = e.target.closest('article')
+    //si se clica en el hueco entre tarjetas no hay article, asi que no hacemos nada
+    if (!serieSeleccionada) {
+        return
+    }
+    ventanaModal.classList.remove('d-none')
     ventanaModal.classList.add('abierta')
     const idDeLaSeleccionada = serieSeleccionada.dataset.id;
-    console.log(idDeLaSeleccionada)
     const serieSeleccionadaFinal = series.find(({id}) => id === Number(idDeLaSeleccionada))
     renderizarEnVentanaModal(serieSeleccionadaFinal)
 })
-//esto para cerrarlo, que si se hace click fuera le quita la clase abierta y le pone el display none
+
+//para cerrarla usamos el document en fase de captura (el true del final), asi se ejecuta antes que cualquier otro listener
+//si la ventana esta abierta y el clic es fuera de ella, paramos la propagacion: el clic se queda aqui y no llega
+//a la tarjeta de debajo, ni a su estrella, ni a los generos, solo se cierra la ventana
 document.addEventListener('click', (e) =>{
-    e.stopPropagation()
-    ventanaModal.classList.remove('abierta')
-    ventanaModal.classList.add('d-none')
+    const abierta = !ventanaModal.classList.contains('d-none')
+    if (abierta && !ventanaModal.contains(e.target)) {
+        e.stopPropagation()
+        cerrarVentana()
+    }
+}, true)
+
+//clics dentro de la ventana: la X la cierra y la estrella añade o quita de favoritos, el resto de clics no hacen nada
+ventanaModal.addEventListener('click', (e) =>{
+    if (e.target.closest('.cerrar-ventana')) {
+        cerrarVentana()
+        return
+    }
+    const estrella = e.target.closest('.estrella-ventana')
+    if (!estrella) {
+        return
+    }
+    const id = Number(ventanaModal.dataset.id)
+    const esFavorito = alternarFavorito(id)
+    estrella.classList.toggle('bi-star-fill', esFavorito)
+    estrella.classList.toggle('bi-star', !esFavorito)
+    //tambien actualizamos la estrella de esa tarjeta en el catalogo para que coincidan
+    const estrellaTarjeta = padreSeries.querySelector(`article[data-id="${id}"] .icono-estrella`)
+    if (estrellaTarjeta) {
+        estrellaTarjeta.classList.toggle('bi-star-fill', esFavorito)
+        estrellaTarjeta.classList.toggle('bi-star', !esFavorito)
+    }
 })
 
 //evento keydown en el document para que si se pulsa la tecla escape se cierre el desplegable de orden y la ventana modal
 document.addEventListener('keydown', (e) =>{
     if (e.key === 'Escape') {
         botonesOrden.classList.remove('activo')
-        ventanaModal.classList.remove('abierta')
-        ventanaModal.classList.add('d-none')
+        cerrarVentana()
     }
 })
 
@@ -202,6 +242,5 @@ function renderizarBotones(array) {
 }
 
 
-// el menu de movil del header esta en js/menu.js (lo usan las dos paginas)
 
 iniciar()
