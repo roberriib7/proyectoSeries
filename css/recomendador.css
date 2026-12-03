@@ -1,0 +1,62 @@
+
+/* barra grande donde el usuario escribe como se siente */
+.barra-animo {
+    background-color: var(--gris);
+    color: var(--blanco);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.barra-animo::placeholder {
+    color: var(--texto-gris);
+}
+
+.barra-animo:focus {
+    border-color: var(--amarillo);
+    box-shadow: 0 0 24px rgb(245 197 24 / 0.25);
+}
+
+.icono-barra {
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+
+/* chips de estado de animo: apagados en gris y se encienden en amarillo al detectarlos */
+.chip {
+    border: 1px solid var(--borde);
+    color: var(--texto-gris);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.chip.encendido {
+    background-color: var(--amarillo);
+    border-color: var(--amarillo);
+    color: #000000;
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgb(245 197 24 / 0.45);
+}
+
+
+/* frases de ejemplo */
+.ejemplo {
+    background-color: transparent;
+    border: 1px dashed var(--borde);
+    color: var(--texto-gris);
+}
+
+.ejemplo:hover {
+    border-color: var(--amarillo);
+    color: var(--amarillo);
+}
+
+
+/* en esta pagina las tarjetas no abren ventana, asi que sin manita */
+.tarjeta {
+    cursor: default;
+}
+
+.motivo {
+    color: var(--texto-gris);
+    border-color: var(--borde) !important;
+}

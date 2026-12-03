@@ -24,11 +24,24 @@ El logo es generado de canva, simple pero que le especifique que fuera tambien c
 | `includes` | Usamos el metodo includes en varias partes sobre todo a la hora de hacer comprobaciones, si un elemento incluye un id por ejemplo, pues lo eliminamos de un array, en mi caso lo uso para requerimientos. |
 | `reduce` | Usamos reduce para calcular la suma de las notas medias de las peliculas marcadas como favoritas y luego eso lo dividimos por el numero de peliculas para sacar la media. |
 | `map` | Usamos map a la hora de sacar las notas, lo usamos para que del array de favoritos nos devuelva solo un array con las notas de cada pelicula. |
+| `some` | En el recomendador, para saber si alguna de las palabras del usuario empieza por alguna raiz del diccionario, y si un estado de animo comparte algun genero con una serie. Devuelve true en cuanto encuentra una que cumpla. |
+| `slice` | En el recomendador, despues de ordenar el ranking de series por puntos, cogemos solo las 4 primeras con `slice(0, 4)`. |
+| `flatMap` | En el recomendador, para juntar en un solo array todas las palabras que han hecho que salga una serie (cada estado de animo tiene su propio array de palabras). |
 
 ## Eventos utilizados
 
 | Evento | Explicación |
 | --- | --- |
 | `click` | Para los botones o para abrir el detalle de una película, evento click que cuando pulsa hace lo que dices, lo trato sabiendo cuándo usar un stopPropagation, o un closest para que solo sea necesario un listener para un array de 250 películas o uno solo para varios botones. |
-| `input` | Uso el evento input para filtrar por nombre según lo que escriba en la barra y con ese valor comparar con el nombre y filtrar por lo que sean iguales. |
+| `input` | Uso el evento input para filtrar por nombre según lo que escriba en la barra y con ese valor comparar con el nombre y filtrar por lo que sean iguales. En el recomendador lo uso para recoger todo el texto que escribe el usuario en cada tecla y recalcular las 4 series recomendadas en directo. |
 | `keydown` | Para mejorar la experiencia de usuario usamos el evento keydown para que cuando un susuario pulse la tecla "escape" se cierre la ventana modal, tambien lo usamos para que se cierre el desplegable de orden, no es del todo necesario pero mejora la experiencia del usuario. |
+
+## Recomendador
+
+Es una pagina con un buscador donde el usuario escribe como se siente, que tiempo hace o que le apetece, y le recomendamos 4 series.
+
+- Tenemos un **diccionario**: un array de 6 objetos (Risas, Miedo, Drama, Amor, Navidad y Acción). Cada uno tiene los generos de la API que le corresponden (en ingles, porque la API los da asi) y una lista de palabras que lo activan. Por ejemplo "feliz", "risa" o "calor" activan Risas, que son las comedias, y "noche", "miedo" u "oscuro" activan Miedo, que es terror, thriller y misterio.
+- Las palabras son **raices**: "divert" vale para divertido, divertida o diversion, asi con pocas palabras pillamos muchas. Antes de comparar quitamos mayusculas y tildes para que "Frío" y "frio" cuenten igual.
+- Con el evento `input` recogemos todo el texto, lo separamos en palabras y miramos que estados de animo aparecen (`map`, `filter`, `some`).
+- Cada serie suma un punto por cada palabra del usuario cuyo estado de animo comparta algun genero con ella (`reduce`). Ordenamos con `sort` por puntos; si empatan va primero la que tenga mas generos en comun y despues la de mejor nota. Al final cogemos las 4 primeras con `slice`.
+- Para que impresione mas: los chips de estado de animo se encienden en amarillo mientras escribes y enseñan que palabras los han activado, cada tarjeta dice "Porque dijiste «frío» y «noche»", el placeholder va cambiando de pregunta cada 3 segundos y hay frases de ejemplo que se pueden pulsar.
