@@ -1,0 +1,130 @@
+/* Estilos propios de la página Mi lista (milista.html) */
+
+/* ===== TARJETAS ===== */
+.tarjetaMiLista .tarjeta {
+    cursor: default;
+}
+
+/* las tarjetas aparecen con la animacion aparecer de global.css */
+.tarjetaMiLista {
+    animation: aparecer 0.4s ease;
+}
+
+
+/* ===== PERFIL: BARRAS DE GENEROS ===== */
+.frase-perfil {
+    line-height: 1.1;
+}
+
+/* el fondo de la barra (la parte vacia) */
+.barra-genero {
+    height: 10px;
+    background-color: var(--gris-hover);
+}
+
+/* la parte rellena, el ancho se lo ponemos desde el js con el porcentaje */
+.relleno-genero {
+    height: 100%;
+    background-color: var(--amarillo);
+    animation: crecer 0.8s ease;
+}
+
+/* la barra crece desde 0 hasta su ancho */
+@keyframes crecer {
+    from { width: 0; }
+}
+
+
+/* ===== PLAN: FORMULARIO ===== */
+.horas-dia {
+    width: 8rem;
+    background-color: var(--gris-oscuro);
+    color: var(--blanco);
+    outline: none;
+}
+
+.horas-dia:focus {
+    border-color: var(--amarillo);
+}
+
+/* el checkbox de verdad lo escondemos y usamos el span como boton redondo */
+.dia {
+    position: relative;
+    cursor: pointer;
+}
+
+.dia input {
+    position: absolute;
+    opacity: 0;
+}
+
+.dia span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--borde);
+    font-weight: 700;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* cuando el checkbox esta marcado, su span se pone amarillo */
+.dia input:checked + span {
+    background-color: var(--amarillo);
+    border-color: var(--amarillo);
+    color: #000000;
+}
+
+/* para que se vea con el teclado */
+.dia input:focus-visible + span {
+    outline: 2px solid var(--amarillo);
+    outline-offset: 2px;
+}
+
+
+/* ===== PLAN: COLUMNAS DE LOS DIAS ===== */
+.resumen-plan {
+    line-height: 1.1;
+}
+
+/* 1 columna en movil, 2 en tablet y las 7 en pantallas grandes */
+.plan-semanal {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-md);
+}
+
+@media (min-width: 768px) {
+    .plan-semanal { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+    .plan-semanal { grid-template-columns: repeat(7, 1fr); }
+}
+
+/* animation-both para que la columna este invisible mientras espera su retraso */
+.columna-dia {
+    background-color: var(--gris);
+    border-top: 4px solid var(--amarillo);
+    animation: aparecer 0.4s ease both;
+}
+
+.dia-descanso {
+    background-color: transparent;
+    border: 2px dashed var(--borde);
+}
+
+/* cada capitulo es una cajita con el borde izquierdo del color de su serie */
+.capitulo-plan {
+    background-color: var(--gris-hover);
+    border-left: 4px solid;
+    min-width: 0;
+}
+
+.color-0 { border-left-color: var(--amarillo); }
+.color-1 { border-left-color: var(--verde); }
+.color-2 { border-left-color: var(--rojo); }
+.color-3 { border-left-color: #4da3ff; }
+.color-4 { border-left-color: #b583ff; }

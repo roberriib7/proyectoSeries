@@ -1,5 +1,7 @@
 // JavaScript del catálogo (index.html)
 import { obtenerSeries } from "./api.js";
+//de milista.js solo necesitamos el texto del boton "Mi lista" de la ventana modal
+import { textoMiLista } from "./milista.js";
 
 //creamos el array de series vacio y a ese le metemos el valor del fetch de la api, osea el array de objetos que trae
 let series = [];
@@ -81,8 +83,20 @@ const padreGeneros = document.querySelector('.botones-generos')
 padreGeneros.addEventListener('click', (e) =>{
     e.stopPropagation()
     const botonGenero = e.target.closest('button')
-    generoActivo = botonGenero.textContent
+    //si se clica en el hueco entre botones no hay boton, asi que no hacemos nada
+    if (!botonGenero) return
+    //si pulsa "Todos" quitamos el filtro de genero
+    generoActivo = botonGenero.textContent === 'Todos' ? null : botonGenero.textContent
+    //cerramos el desplegable de movil (en PC no hace nada porque md:d-flex le gana al d-none)
+    padreGeneros.classList.add('d-none')
     aplicarFiltros()
+})
+
+//boton de generos que solo sale en movil: abre y cierra el desplegable de generos
+const botonGeneros = document.querySelector('.boton-generos')
+botonGeneros.addEventListener('click', (e) =>{
+    e.stopPropagation()
+    padreGeneros.classList.toggle('d-none')
 })
 
 //lo mismo para la barra de busqueda y que filtre por nombre
@@ -110,6 +124,7 @@ botonesOrden.addEventListener('click', (e) =>{
 document.addEventListener('click', (e) =>{
     e.stopPropagation()
     botonesOrden.classList.remove('activo')
+    padreGeneros.classList.add('d-none')
 })
 
 
@@ -152,6 +167,7 @@ function renderizarEnVentanaModal({id, name, image, rating, genres, network, sum
             <div class="d-flex align-items-center gap-5">
                 <p class="d-flex align-items-center gap-2 fs-lg fw-bold m-0"><i class="bi bi-star-fill fg-warning"></i>${notaVentana}</p>
                 <i class="estrella-ventana bi ${claseEstrella} fg-warning fs-xl" role="button" aria-label="Añadir a favoritos"></i>
+                <button class="boton-mi-lista btn-outline theme-warning btn-sm rounded-pill fw-semibold px-5">${textoMiLista(id)}</button>
             </div>
             <p class="fg-3 m-0"><i class="bi bi-globe"></i> ${pais}</p>
             <p class="m-0"><span class="fw-semibold">Géneros:</span> <span class="fg-3">${generosVentana}</span></p>
@@ -215,6 +231,7 @@ ventanaModal.addEventListener('click', (e) =>{
 document.addEventListener('keydown', (e) =>{
     if (e.key === 'Escape') {
         botonesOrden.classList.remove('activo')
+        padreGeneros.classList.add('d-none')
         cerrarVentana()
     }
 })
@@ -223,7 +240,8 @@ const padreBotones = document.querySelector('.botones-generos')
 function renderizarBotones(array) {
     padreBotones.innerHTML = '';
 
-    const generosSinRepetir = []
+    //empezamos el array con "Todos" para que sea el primer boton y sirva para quitar el filtro
+    const generosSinRepetir = ['Todos']
 
     array.forEach(({genres}) => {
         genres.forEach(genero => {
@@ -240,7 +258,5 @@ function renderizarBotones(array) {
         padreBotones.appendChild(botonGenero)
     });
 }
-
-
 
 iniciar()

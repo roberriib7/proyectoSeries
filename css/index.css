@@ -12,10 +12,6 @@
     flex-shrink: 0;
 }
 
-.botones-generos {
-    scrollbar-width: none;
-}
-
 
 .barra {
     background-color: var(--gris);

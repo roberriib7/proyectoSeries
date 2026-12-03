@@ -149,3 +149,33 @@ header {
 footer {
     background-color: var(--gris-oscuro);
 }
+
+
+body.claro {
+    --negro: #f5f5f5;        /* fondo de la pagina */
+    --gris-oscuro: #ffffff;  /* header, footer y ventana modal */
+    --gris: #ffffff;         /* tarjetas, barra y menus */
+    --gris-hover: #e9e9e9;
+    --borde: #d6d6d6;
+    --blanco: #111111;       /* texto principal */
+    --texto-gris: #555555;   /* texto secundario */
+
+    color-scheme: light;
+
+    --bs-warning-contrast: #000000;
+}
+
+body.claro .fg-white {
+    color: var(--blanco) !important;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.claseSerie {
+    animation: aparecer 0.4s ease;
+}
+
+

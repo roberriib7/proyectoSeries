@@ -93,7 +93,7 @@ function pintarEstadisticas(array) {
     numeroPeliculas.textContent = array.length
 
     //para sacar el array de peliculas con nota en favoritos sacamos las notas y luego las notas que no sean null
-    const puntuacionPeliculas = array.map(({rating}) => rating.average).filter(({rating}) => rating !== null)
+    const puntuacionPeliculas = array.map(({rating}) => rating.average).filter((nota) => nota !== null)
 
     //con el reduce sumamos todas las valoraciones y luego lo dividimos entre el numero de peliculas para la media
     const suma = puntuacionPeliculas.reduce((acc, nota) => acc + nota, 0)
